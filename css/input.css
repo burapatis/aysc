@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0f2942;
+  --navy-light: #1b3f61;
+  --gold: #c59b27;
+  --gold-ink: #7a5b10;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 80;
+  border-radius: 0.75rem;
+  background: #0f2942;
+  color: #fff;
+  padding: 0.6rem 1rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.ayutthaya-pattern {
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(197, 155, 39, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(27, 63, 97, 0.65) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23C59B27' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M30 5 L55 30 L30 55 L5 30 Z'/%3E%3Cpath d='M30 15 L45 30 L30 45 L15 30 Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.section-anchor {
+  scroll-margin-top: 6.5rem;
+}
+
+.eyebrow {
+  color: var(--gold-ink);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease-out;
+}
+
+.accordion-item[data-open="true"] .accordion-content {
+  grid-template-rows: 1fr;
+}
+
+.accordion-item[data-open="true"] .accordion-icon {
+  transform: rotate(180deg);
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.28s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .accordion-content,
+  .accordion-icon {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media print {
+  header,
+  #mobile-menu,
+  #toast-container,
+  #modal-overlay,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
