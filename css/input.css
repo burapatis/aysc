@@ -40,8 +40,148 @@ body {
     url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23C59B27' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M30 5 L55 30 L30 55 L5 30 Z'/%3E%3Cpath d='M30 15 L45 30 L30 45 L15 30 Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
+.hero-photo {
+  background-color: #0f2942;
+  background-image: url("../assets/edu-classroom.jpg");
+  background-size: cover;
+  background-position: 62% 38%;
+}
+
+.hero-photo-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, rgba(9, 26, 43, 0.84) 0%, rgba(15, 41, 66, 0.64) 44%, rgba(15, 41, 66, 0.28) 100%),
+    linear-gradient(180deg, rgba(9, 26, 43, 0.16) 0%, rgba(9, 26, 43, 0.38) 100%);
+}
+
+.gallery-card,
+.gallery-map {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: #fff;
+  box-shadow: 0 4px 20px -2px rgba(15, 41, 66, 0.06), 0 2px 6px -1px rgba(15, 41, 66, 0.04);
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.gallery-card {
+  min-height: 240px;
+  aspect-ratio: 16 / 11;
+}
+
+.gallery-map-wrap {
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(197, 155, 39, 0.35);
+  background: #fbf6e6;
+  box-shadow: 0 4px 20px -2px rgba(15, 41, 66, 0.06), 0 2px 6px -1px rgba(15, 41, 66, 0.04);
+}
+
+.gallery-map {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #fbf6e6;
+}
+
+.gallery-map img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #fbf6e6;
+}
+
+.gallery-card-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 2.4rem 1rem 1rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(9, 26, 43, 0.88) 72%);
+  color: #fff;
+}
+
+.gallery-card-kicker,
+.gallery-map-kicker {
+  color: #e0ba4a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.gallery-map-kicker {
+  display: inline-block;
+  margin-right: 0.45rem;
+  color: #7a5b10;
+}
+
+.gallery-card-title {
+  font-family: Prompt, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.gallery-map-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem 1rem;
+  color: #0f2942;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.gallery-map-hint {
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: rgba(197, 155, 39, 0.92);
+  color: #091a2b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+}
+
+.gallery-card:hover img,
+.gallery-card:focus-visible img {
+  transform: scale(1.04);
+}
+
+.gallery-card:focus-visible,
+.gallery-map:focus-visible {
+  outline: 3px solid #c59b27;
+  outline-offset: 3px;
+}
+
 .section-anchor {
   scroll-margin-top: 6.5rem;
+}
+
+.strategy-intro {
+  display: grid;
+}
+
+@media (min-width: 1024px) {
+  .strategy-intro {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
 }
 
 .eyebrow {
@@ -98,9 +238,15 @@ body {
   }
   .animate-fade-up,
   .accordion-content,
-  .accordion-icon {
+  .accordion-icon,
+  .gallery-card img,
+  .gallery-map img {
     animation: none;
     transition: none;
+  }
+  .gallery-card:hover img,
+  .gallery-card:focus-visible img {
+    transform: none;
   }
 }
 
@@ -109,6 +255,7 @@ body {
   #mobile-menu,
   #toast-container,
   #modal-overlay,
+  #lightbox,
   .no-print {
     display: none !important;
   }

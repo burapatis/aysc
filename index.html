@@ -14,6 +14,7 @@
   <meta property="og:image" content="https://aysc.thamdee.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="assets/edu-classroom.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,6 +36,7 @@
         </a>
 
         <nav class="hidden xl:flex items-center gap-0.5" aria-label="เมนูหลัก">
+          <a href="#gallery" class="px-2.5 py-2 rounded-lg text-[13px] font-medium text-slate-700 hover:bg-slate-100">ภาพการศึกษา</a>
           <a href="#mandate" class="px-2.5 py-2 rounded-lg text-[13px] font-medium text-slate-700 hover:bg-slate-100">คำสั่ง</a>
           <a href="#committee" class="px-2.5 py-2 rounded-lg text-[13px] font-medium text-slate-700 hover:bg-slate-100">คณะอนุกรรมการฯ</a>
           <a href="#strategy" class="px-2.5 py-2 rounded-lg text-[13px] font-medium text-slate-700 hover:bg-slate-100">แผนพัฒนาการศึกษา</a>
@@ -53,6 +55,7 @@
     <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-200 bg-white">
       <nav class="px-4 py-3 space-y-1" aria-label="เมนูมือถือ">
         <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">หน้าแรก</a>
+        <a href="#gallery" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">ภาพการศึกษาในจังหวัด</a>
         <a href="#mandate" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">คำสั่งและอำนาจหน้าที่</a>
         <a href="#committee" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">คณะอนุกรรมการฯ</a>
         <a href="#strategy" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">แผนพัฒนาการศึกษา</a>
@@ -65,8 +68,9 @@
   </header>
 
   <main id="main">
-    <section id="home" class="section-anchor relative bg-navy ayutthaya-pattern text-white overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 lg:pt-24 lg:pb-32">
+    <section id="home" class="section-anchor relative hero-photo text-white overflow-hidden">
+      <div class="hero-photo-shade" aria-hidden="true"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 lg:pt-24 lg:pb-32">
         <div class="grid lg:grid-cols-[1.3fr_0.7fr] gap-10 items-end">
           <div>
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs sm:text-sm font-medium mb-6">
@@ -77,7 +81,7 @@
               ขับเคลื่อนยุทธศาสตร์การศึกษาพระนครศรีอยุธยา
               <span class="block text-gold-light mt-1">สู่การพัฒนาที่ยั่งยืน</span>
             </h1>
-            <blockquote class="border-l-4 border-gold pl-4 sm:pl-5 py-1 mb-8 bg-white/5 rounded-r-xl pr-4">
+            <blockquote class="border-l-4 border-gold pl-4 sm:pl-5 py-1 mb-8 bg-navy-dark/35 rounded-r-xl pr-4">
               <p class="text-sm sm:text-base lg:text-lg text-slate-100 leading-relaxed">
                 “บริหารการจัดการศึกษาแบบบูรณาการ ผู้เรียนมีคุณภาพและสมรรถนะในโลกยุคใหม่ บนพื้นฐานความเป็นอยุธยาและหลักปรัชญาของเศรษฐกิจพอเพียง สู่การพัฒนาที่ยั่งยืน”
               </p>
@@ -88,15 +92,20 @@
                 <i data-lucide="calendar-clock" class="w-5 h-5"></i>
                 ดูวาระประชุม 24 ธ.ค. 2569
               </a>
-              <a href="#repository" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 text-white border border-white/25 font-heading font-medium hover:bg-white/20">
-                <i data-lucide="file-text" class="w-5 h-5"></i>
-                เปิดเอกสารต้นฉบับ
+              <a href="#gallery" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 text-white border border-white/25 font-heading font-medium hover:bg-white/20">
+                <i data-lucide="images" class="w-5 h-5"></i>
+                ดูภาพการศึกษาในจังหวัด
               </a>
             </div>
           </div>
-          <div class="rounded-2xl border border-white/15 bg-white/5 p-5">
-            <div id="meeting-countdown"></div>
-            <p class="text-sm text-slate-200 mt-4 leading-relaxed">วันพฤหัสบดีที่ 24 ธันวาคม 2569 เวลา 09.00 น.<br />สำนักงานศึกษาธิการจังหวัดพระนครศรีอยุธยา อาคาร 3 ชั้น 6</p>
+          <div class="space-y-4">
+            <figure class="overflow-hidden rounded-2xl border border-white/20 shadow-elevated">
+              <img src="assets/edu-outdoor.jpg" alt="ภาพประกอบนักเรียนทุกช่วงวัยทำกิจกรรมเรียนรู้กลางแจ้ง โดยมีโบราณสถานอยุธยาเป็นฉากหลัง" class="w-full h-40 sm:h-44 object-cover" width="1024" height="576" />
+            </figure>
+            <div class="rounded-2xl border border-white/20 bg-navy-dark/55 backdrop-blur-md p-5 shadow-elevated">
+              <div id="meeting-countdown"></div>
+              <p class="text-sm text-slate-200 mt-4 leading-relaxed">วันพฤหัสบดีที่ 24 ธันวาคม 2569 เวลา 09.00 น.<br />สำนักงานศึกษาธิการจังหวัดพระนครศรีอยุธยา อาคาร 3 ชั้น 6</p>
+            </div>
           </div>
         </div>
       </div>
@@ -124,6 +133,53 @@
         </div>
       </div>
     </div>
+
+    <section id="gallery" class="section-anchor py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-8">
+          <div class="eyebrow text-sm mb-2">ภาพประกอบการศึกษาในจังหวัด</div>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-navy mb-3">การเรียนรู้บนพื้นฐานความเป็นอยุธยา</h2>
+          <p class="text-slate-600 leading-relaxed">ภาพประกอบห้องเรียน กิจกรรมกลางแจ้ง การเรียนรู้ของชุมชน และแผนที่เขตพื้นที่การศึกษาทั้ง 16 อำเภอ กดที่ภาพเพื่อขยายดูรายละเอียด</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
+          <button type="button" class="gallery-card group" data-lightbox-src="assets/edu-classroom.jpg" data-lightbox-alt="ภาพประกอบนักเรียนและครูใช้คอมพิวเตอร์ แท็บเล็ต และหุ่นยนต์ในห้องเรียน โดยมองเห็นโบราณสถานอยุธยาผ่านหน้าต่าง" data-lightbox-caption="ห้องเรียนยุคใหม่บนพื้นฐานความเป็นอยุธยา ผู้เรียนใช้เทคโนโลยี นวัตกรรม และทักษะปฏิบัติ">
+            <img src="assets/edu-classroom.jpg" alt="ภาพประกอบนักเรียนและครูใช้คอมพิวเตอร์ แท็บเล็ต และหุ่นยนต์ในห้องเรียน โดยมองเห็นโบราณสถานอยุธยาผ่านหน้าต่าง" width="1920" height="1080" loading="lazy" decoding="async" />
+            <span class="gallery-card-caption">
+              <span class="gallery-card-kicker">ห้องเรียน</span>
+              <span class="gallery-card-title">สมรรถนะโลกยุคใหม่ บนฉากหลังมรดกอยุธยา</span>
+            </span>
+          </button>
+          <button type="button" class="gallery-card group" data-lightbox-src="assets/edu-outdoor.jpg" data-lightbox-alt="ภาพประกอบนักเรียนประถม มัธยม และผู้ใหญ่ทำกิจกรรมบล็อก หุ่นยนต์ และโครงงานวิทยาศาสตร์กลางแจ้งในอยุธยา" data-lightbox-caption="การเรียนรู้ทุกช่วงวัย ทั้งเด็กเล็ก นักเรียน และผู้ใหญ่ ผ่านกิจกรรมลงมือปฏิบัติในพื้นที่จังหวัด">
+            <img src="assets/edu-outdoor.jpg" alt="ภาพประกอบนักเรียนประถม มัธยม และผู้ใหญ่ทำกิจกรรมบล็อก หุ่นยนต์ และโครงงานวิทยาศาสตร์กลางแจ้งในอยุธยา" width="1024" height="576" loading="lazy" decoding="async" />
+            <span class="gallery-card-caption">
+              <span class="gallery-card-kicker">ทุกช่วงวัย</span>
+              <span class="gallery-card-title">ลงมือปฏิบัติ ตั้งแต่ปฐมวัยถึงมัธยมศึกษา</span>
+            </span>
+          </button>
+          <button type="button" class="gallery-card group" data-lightbox-src="assets/edu-community.jpg" data-lightbox-alt="ภาพประกอบประชาชนในชุมชนใช้คอมพิวเตอร์ แท็บเล็ต และทำงานจักสานใต้ศาลา โดยมีเจดีย์อยุธยาอยู่ด้านหลัง" data-lightbox-caption="การเรียนรู้ตลอดชีวิตของชุมชน เชื่อมทักษะดิจิทัลกับภูมิปัญญาท้องถิ่น">
+            <img src="assets/edu-community.jpg" alt="ภาพประกอบประชาชนในชุมชนใช้คอมพิวเตอร์ แท็บเล็ต และทำงานจักสานใต้ศาลา โดยมีเจดีย์อยุธยาอยู่ด้านหลัง" width="1920" height="1080" loading="lazy" decoding="async" />
+            <span class="gallery-card-caption">
+              <span class="gallery-card-kicker">ชุมชน</span>
+              <span class="gallery-card-title">เรียนรู้ตลอดชีวิต ดิจิทัลคู่ภูมิปัญญาท้องถิ่น</span>
+            </span>
+          </button>
+        </div>
+
+        <figure class="gallery-map-wrap">
+          <button type="button" class="gallery-map group" aria-label="ขยายแผนที่เขตพื้นที่การศึกษาจังหวัดพระนครศรีอยุธยา" data-lightbox-src="assets/edu-map.jpg" data-lightbox-alt="แผนที่เขตพื้นที่การศึกษาและการบริหารราชการเชิงยุทธศาสตร์ จังหวัดพระนครศรีอยุธยา แสดง 16 อำเภอ แม่น้ำ และเครือข่ายสถานศึกษา" data-lightbox-caption="แผนที่เขตพื้นที่การศึกษาและการบริหารราชการเชิงยุทธศาสตร์ จังหวัดพระนครศรีอยุธยา ครอบคลุม 16 อำเภอ">
+            <img src="assets/edu-map.jpg" alt="แผนที่เขตพื้นที่การศึกษาและการบริหารราชการเชิงยุทธศาสตร์ จังหวัดพระนครศรีอยุธยา แสดง 16 อำเภอ แม่น้ำ และเครือข่ายสถานศึกษา" width="2000" height="1500" loading="lazy" decoding="async" />
+          </button>
+          <figcaption class="gallery-map-note">
+            <span>
+              <span class="gallery-map-kicker">16 อำเภอ</span>
+              แผนที่เขตพื้นที่การศึกษาและการบริหารราชการเชิงยุทธศาสตร์ จังหวัดพระนครศรีอยุธยา
+            </span>
+            <span class="gallery-map-hint">กดที่แผนที่เพื่อขยาย</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
     <section id="related" class="section-anchor py-16 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -196,7 +252,11 @@
           <p class="text-slate-600 leading-relaxed">จัดทำโดยสำนักงานศึกษาธิการจังหวัดพระนครศรีอยุธยา ร่วมกับหน่วยงานทางการศึกษาและหน่วยงานอื่นที่เกี่ยวข้องในพื้นที่</p>
         </div>
 
-        <div class="bg-[#F8FAFC] rounded-2xl border border-slate-200/80 p-5 sm:p-6 mb-10">
+        <div class="strategy-intro grid gap-6 mb-10 items-stretch">
+          <figure class="overflow-hidden rounded-2xl border border-slate-200/80 shadow-soft min-h-[220px]">
+            <img src="assets/edu-community.jpg" alt="ภาพประกอบการเรียนรู้ตลอดชีวิตของชุมชนในจังหวัดพระนครศรีอยุธยา" class="w-full h-full min-h-[220px] object-cover" width="1920" height="1080" loading="lazy" decoding="async" />
+          </figure>
+          <div class="bg-[#F8FAFC] rounded-2xl border border-slate-200/80 p-5 sm:p-6">
           <div class="flex items-center gap-2 text-navy font-heading font-semibold text-sm mb-3.5">
             <i data-lucide="link" class="w-4 h-4 text-gold-ink"></i>
             ความเชื่อมโยงกับแผนระดับชาติ
@@ -210,6 +270,7 @@
             <span class="px-3 py-1.5 rounded-lg bg-white text-navy text-xs sm:text-sm border border-navy/10">นโยบายรัฐบาล</span>
             <span class="px-3 py-1.5 rounded-lg bg-gold/15 text-navy text-xs sm:text-sm font-semibold border border-gold/30">SDGs เป้าหมายที่ 4</span>
             <span class="px-3 py-1.5 rounded-lg bg-white text-navy text-xs sm:text-sm border border-navy/10">แผนการศึกษาแห่งชาติ พ.ศ. 2560–2579</span>
+          </div>
           </div>
         </div>
 
@@ -382,6 +443,16 @@
       </div>
     </div>
   </footer>
+
+  <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-navy-dark/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <button id="lightbox-close" type="button" class="absolute top-4 right-4 p-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20" aria-label="ปิดภาพขยาย">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <figure class="w-full max-w-6xl">
+      <img id="lightbox-image" src="" alt="" class="w-full max-h-[78vh] object-contain rounded-2xl bg-navy-dark" />
+      <figcaption id="lightbox-caption" class="text-center text-sm sm:text-base text-white mt-3 leading-relaxed"></figcaption>
+    </figure>
+  </div>
 
   <div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-dark/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div id="modal-panel" class="bg-white w-full max-w-3xl rounded-2xl border border-slate-200 overflow-hidden animate-fade-up max-h-[90vh] flex flex-col">

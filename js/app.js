@@ -295,6 +295,9 @@ function showToast(message) {
 
 const modalOverlay = document.getElementById("modal-overlay");
 const modalPanel = document.getElementById("modal-panel");
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const lightboxCaption = document.getElementById("lightbox-caption");
 let lastFocus = null;
 
 function openModal({ badge, title, bodyHtml, footerHtml }) {
@@ -313,6 +316,26 @@ function openModal({ badge, title, bodyHtml, footerHtml }) {
 function closeModal() {
   modalOverlay.classList.add("hidden");
   modalOverlay.classList.remove("flex");
+  document.body.style.overflow = "";
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+function openLightbox({ src, alt, caption }) {
+  lastFocus = document.activeElement;
+  lightboxImage.src = src;
+  lightboxImage.alt = alt || "";
+  lightboxCaption.textContent = caption || alt || "";
+  lightbox.classList.remove("hidden");
+  lightbox.classList.add("flex");
+  document.body.style.overflow = "hidden";
+  document.getElementById("lightbox-close").focus();
+  refreshIcons();
+}
+
+function closeLightbox() {
+  lightbox.classList.add("hidden");
+  lightbox.classList.remove("flex");
+  lightboxImage.src = "";
   document.body.style.overflow = "";
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
@@ -595,8 +618,21 @@ function renderFaqs() {
 function bindEvents() {
   document.getElementById("modal-close").addEventListener("click", closeModal);
   modalOverlay.addEventListener("click", (e) => { if (e.target === modalOverlay) closeModal(); });
+  document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openLightbox({
+        src: btn.dataset.lightboxSrc,
+        alt: btn.dataset.lightboxAlt,
+        caption: btn.dataset.lightboxCaption,
+      });
+    });
+  });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modalOverlay.classList.contains("hidden")) closeModal();
+    if (e.key !== "Escape") return;
+    if (!lightbox.classList.contains("hidden")) closeLightbox();
+    else if (!modalOverlay.classList.contains("hidden")) closeModal();
   });
   document.getElementById("modal-footer").addEventListener("click", (e) => {
     if (e.target.closest("[data-close-modal]")) closeModal();
